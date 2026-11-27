@@ -1,0 +1,98 @@
+{
+  "title": "Self-Attention",
+  "subtitle": "Let words look at each other to understand context",
+  "overview": "Words change meaning depending on their neighbors. In \"The cat sat on it\", Self-Attention lets \"it\" look back at every other word, see that \"cat\" matters most, and blend that info into its own stats card.",
+  "pseudocode": "1. q, k, v = split(word)\n2. scores = focus(q, all_k)\n3. output = blend(scores, all_v)",
+  "overviewDiagram": {
+    "type": "flow_boxes",
+    "boxes": [
+      {
+        "label": "1. Split Each Word",
+        "value": "Query (Q) · Key (K) · Value (V)",
+        "color": "#2563EB"
+      },
+      {
+        "label": "2. Compare Q with All K",
+        "value": "Attention Scores (who to focus on)",
+        "color": "#7C3AED"
+      },
+      {
+        "label": "3. Blend All V",
+        "value": "New Context-Aware Stats Card",
+        "color": "#16A34A"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "pseudocode": "q, k, v = split(word)   // \"it\"",
+      "explanation": "Each word splits into 3 roles: Query (what am I looking for?), Key (my label), and Value (my info).",
+      "animation": {
+        "type": "conveyor_morph",
+        "inputLabel": "Word",
+        "inputValue": "\"it\"",
+        "gateLabel": "Split",
+        "outputLabel": "Roles",
+        "outputValue": "Q·K·V",
+        "footerHint": "Query asks  ·  Key advertises  ·  Value shares info",
+        "inputColor": "#475569",
+        "outputColor": "#2563EB"
+      }
+    },
+    {
+      "pseudocode": "scores = focus(q, all_k)",
+      "explanation": "\"it\" compares its Question with every word's Key. \"cat\" gets the highest score (0.72)!",
+      "animation": {
+        "type": "attention_matrix",
+        "tokens": ["cat", "sat", "it"],
+        "weights": [
+          [0.70, 0.20, 0.10],
+          [0.35, 0.55, 0.10],
+          [0.72, 0.18, 0.10]
+        ],
+        "highlightRow": 2,
+        "accentColor": "#2563EB"
+      }
+    },
+    {
+      "pseudocode": "output = blend(scores, all_v)",
+      "explanation": "\"it\" blends 72% of \"cat\"'s info with a bit of \"sat\" to build a fresh, context-aware card.",
+      "animation": {
+        "type": "vector_combine",
+        "labelA": "0.72 × Value(\"cat\")",
+        "vectorA": [-1.1, -0.8, -1.1, 1.1],
+        "operator": "+",
+        "labelB": "0.28 × Others",
+        "vectorB": [0.2, 0.3, -0.1, 0.3],
+        "labelResult": "New Card for \"it\"",
+        "result": [-0.9, -0.5, -1.2, 1.4],
+        "colorA": "#2563EB",
+        "colorB": "#7C3AED",
+        "colorResult": "#16A34A"
+      }
+    }
+  ],
+  "finalNotes": [
+    {
+      "title": "1. Why Self-Attention?",
+      "body": "A word by itself can be confusing. In \"The cat sat on it\", \"it\" means nothing alone—Self-Attention lets \"it\" peek at all the other words in the sentence and figure out which ones matter most."
+    },
+    {
+      "title": "2. Query (Q), Key (K), and Value (V)",
+      "body": "Think of searching on YouTube: Query (Q) is what you type in the search bar, Key (K) is each video's title tag, and Value (V) is the actual video content you watch once you find a match!"
+    },
+    {
+      "title": "3. Scaling by √d_k & Softmax",
+      "body": "Just like Input Embedding, the paper divides scores by √d_k so numbers don't explode, then uses Softmax so every row of attention scores adds up to 1.00 (100% of focus)."
+    },
+    {
+      "title": "4. What Comes Next? (Multi-Head Attention)",
+      "body": "Doing this once lets a word ask one question. Multi-Head Attention runs several attention heads in parallel so the model can track grammar, actions, and meaning all at once!"
+    }
+  ],
+  "paperCredit": {
+    "title": "Attention Is All You Need (Section 3.2.1)",
+    "authors": "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, Illia Polosukhin (2017)",
+    "pdfUrl": "https://arxiv.org/pdf/1706.03762"
+  }
+}

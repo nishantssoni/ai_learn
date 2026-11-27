@@ -7,7 +7,8 @@
       "icon": "auto_awesome",
       "lessons": [
         "input_embedding.json",
-        "positional_encoding.json"
+        "positional_encoding.json",
+        "self_attention.json"
       ]
     },
     {
@@ -17,7 +18,8 @@
       "icon": "hub",
       "lessons": [
         "input_embedding.json",
-        "positional_encoding.json"
+        "positional_encoding.json",
+        "self_attention.json"
       ]
     }
   ]
