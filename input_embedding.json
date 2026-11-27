@@ -1,0 +1,93 @@
+{
+  "title": "Input Embedding",
+  "subtitle": "Turn words into number \"stats cards\"",
+  "overview": "Computers can't read words like \"cat\"—they only understand numbers. Input Embedding gives every word its own secret \"stats card\" of numbers (like character stats in a game) and turns up its volume before the next step.",
+  "pseudocode": "1. id = find_id(\"cat\")\n2. stats = table[id]\n3. output = stats * √(size)",
+  "overviewDiagram": {
+    "type": "flow_boxes",
+    "boxes": [
+      {
+        "label": "Word ID",
+        "value": "3  (\"cat\")",
+        "color": "#2563EB"
+      },
+      {
+        "label": "Stats Card (Lookup Table)",
+        "value": "Row 3 → [4 clue numbers]",
+        "color": "#7C3AED"
+      },
+      {
+        "label": "Volume Boost",
+        "value": "× √(card size)  =  × 2",
+        "color": "#16A34A"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "pseudocode": "id = find_id(\"cat\")   // → 3",
+      "explanation": "First, the computer checks its word list and swaps \"cat\" for its ID number: #3.",
+      "animation": {
+        "type": "conveyor_morph",
+        "inputLabel": "Word",
+        "inputValue": "\"cat\"",
+        "gateLabel": "Word List",
+        "outputLabel": "Word ID",
+        "outputValue": "3",
+        "footerHint": "\"apple\" → 1   ·   \"ball\" → 2   ·   \"cat\" → 3",
+        "inputColor": "#475569",
+        "outputColor": "#2563EB"
+      }
+    },
+    {
+      "pseudocode": "stats = table[3]",
+      "explanation": "One ID isn't enough to describe a word, so it grabs Row #3: 4 numbers that describe what \"cat\" is like.",
+      "animation": {
+        "type": "table_lookup",
+        "rows": [
+          ["ID 0", "0.1", "-0.9", "0.5", "0.3"],
+          ["ID 1", "0.7", "-1.2", "0.0", "-1.6"],
+          ["ID 2", "-0.8", "1.6", "-0.4", "-1.4"],
+          ["ID 3", "-0.7", "-0.6", "-0.8", "0.8"]
+        ],
+        "targetRowIndex": 3,
+        "pillColors": ["#16A34A", "#EA580C", "#7C3AED", "#0284C7"]
+      }
+    },
+    {
+      "pseudocode": "output = stats * √4   // × 2",
+      "explanation": "Next, we'll add word-order numbers. So \"cat\" doesn't get drowned out, we turn its volume up by √(card size) = √4 = 2.",
+      "animation": {
+        "type": "signed_bar_scale",
+        "beforeValues": [-0.7, -0.6, -0.8, 0.8],
+        "afterValues": [-1.5, -1.1, -1.5, 1.5],
+        "beforeLabel": "Before volume boost",
+        "afterLabel": "× √(card size) = × √4 = × 2",
+        "colors": ["#16A34A", "#EA580C", "#7C3AED", "#0284C7"]
+      }
+    }
+  ],
+  "finalNotes": [
+    {
+      "title": "1. What is an Embedding? (A Word's \"Stats Card\")",
+      "body": "Just like a video game character has stats for Speed, Strength, and Size, an embedding describes a word using a list of numbers (for example: is it alive, furry, big, or metal?). Words with similar meanings—like \"cat\" and \"dog\"—end up with very similar number cards, which the AI learns on its own while reading lots of text."
+    },
+    {
+      "title": "2. Lookup Table & d_model (Card Size)",
+      "body": "The AI stores one giant Lookup Table with a row of numbers for every word ID. In AI papers, the number of values in each row is called d_model. Our mini example uses 4 numbers (d_model = 4) so it fits neatly on your phone. The real Attention Is All You Need paper uses 512 numbers (d_model = 512) for every single word!"
+    },
+    {
+      "title": "3. Why Multiply by √d_model? (Volume Boost)",
+      "body": "In the very next step, the AI adds small \"position\" numbers onto each word's card to track word order. If the word numbers are too small, the position numbers will overpower them. Multiplying by √d_model (× 2 in our 4-number demo; × 22.6 in the 512-number paper) turns up each word's volume so its meaning stays loud and clear."
+    },
+    {
+      "title": "4. What Is Still Missing? (Word Order)",
+      "body": "Right now, Input Embedding only knows what a word is—not where it sits in a sentence. If \"cat\" appears at the start and again at the end, both get the exact same numbers. Next, Positional Encoding solves this by adding a position stamp to every word."
+    }
+  ],
+  "paperCredit": {
+    "title": "Attention Is All You Need (Section 3.4)",
+    "authors": "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, Illia Polosukhin (2017)",
+    "pdfUrl": "https://arxiv.org/pdf/1706.03762"
+  }
+}

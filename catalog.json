@@ -1,0 +1,22 @@
+{
+  "topics": [
+    {
+      "number": "01",
+      "title": "Attention Is All You Need",
+      "subtitle": "The original 2017 Transformer paper",
+      "icon": "auto_awesome",
+      "lessons": [
+        "input_embedding.json"
+      ]
+    },
+    {
+      "number": "02",
+      "title": "Transformer",
+      "subtitle": "Core building blocks step by step",
+      "icon": "hub",
+      "lessons": [
+        "input_embedding.json"
+      ]
+    }
+  ]
+}
