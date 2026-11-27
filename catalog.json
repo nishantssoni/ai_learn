@@ -6,7 +6,8 @@
       "subtitle": "The original 2017 Transformer paper",
       "icon": "auto_awesome",
       "lessons": [
-        "input_embedding.json"
+        "input_embedding.json",
+        "positional_encoding.json"
       ]
     },
     {
@@ -15,7 +16,8 @@
       "subtitle": "Core building blocks step by step",
       "icon": "hub",
       "lessons": [
-        
+        "input_embedding.json",
+        "positional_encoding.json"
       ]
     }
   ]

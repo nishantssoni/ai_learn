@@ -1,0 +1,103 @@
+{
+  "title": "Positional Encoding",
+  "subtitle": "Stamp every word with its seat in the sentence",
+  "overview": "Input Embedding gives \"cat\" the exact same numbers whether it sits at the start or the end of a sentence. Positional Encoding creates a unique wave stamp for each seat and adds it to the word's stats card.",
+  "pseudocode": "1. word = embedding(\"cat\")\n2. stamp = wave_pattern(pos)\n3. output = word + stamp",
+  "overviewDiagram": {
+    "type": "flow_boxes",
+    "boxes": [
+      {
+        "label": "Word Stats Card",
+        "value": "[-1.5, -1.1, -1.5, 1.5]",
+        "color": "#2563EB"
+      },
+      {
+        "label": "Position Wave Stamp",
+        "value": "+ [0.0, 1.0, 0.0, 1.0]  (Seat #0)",
+        "color": "#7C3AED"
+      },
+      {
+        "label": "Position-Aware Card",
+        "value": "[-1.5, -0.1, -1.5, 2.5]",
+        "color": "#16A34A"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "pseudocode": "word = embedding(\"cat\")",
+      "explanation": "Both \"cat\" at Seat #0 and \"cat\" at Seat #2 start with the exact same stats card.",
+      "animation": {
+        "type": "table_lookup",
+        "rows": [
+          ["Seat 0 (cat)", "-1.5", "-1.1", "-1.5", "1.5"],
+          ["Seat 1 (sat)", "0.6", "0.9", "-0.4", "1.1"],
+          ["Seat 2 (cat)", "-1.5", "-1.1", "-1.5", "1.5"]
+        ],
+        "targetRowIndex": 2,
+        "pillColors": ["#2563EB", "#2563EB", "#2563EB", "#2563EB"]
+      }
+    },
+    {
+      "pseudocode": "stamp = wave_pattern(pos)",
+      "explanation": "Smooth sine and cosine waves give every seat its own unique 4-number stamp between -1 and +1.",
+      "animation": {
+        "type": "wave_pattern",
+        "samples": [
+          {
+            "label": "Seat #0",
+            "xFraction": 0.15,
+            "stamp": ["0.0", "1.0", "0.0", "1.0"],
+            "color": "#2563EB"
+          },
+          {
+            "label": "Seat #2",
+            "xFraction": 0.72,
+            "stamp": ["0.9", "-0.4", "0.0", "1.0"],
+            "color": "#7C3AED"
+          }
+        ]
+      }
+    },
+    {
+      "pseudocode": "output = word + stamp",
+      "explanation": "We add the position stamp onto \"cat\"'s stats card—now the model knows both what the word is AND where it sits!",
+      "animation": {
+        "type": "vector_combine",
+        "labelA": "Word Card (\"cat\")",
+        "vectorA": [-1.5, -1.1, -1.5, 1.5],
+        "operator": "+",
+        "labelB": "Seat #0 Stamp",
+        "vectorB": [0.0, 1.0, 0.0, 1.0],
+        "labelResult": "Position-Aware Output",
+        "result": [-1.5, -0.1, -1.5, 2.5],
+        "colorA": "#2563EB",
+        "colorB": "#7C3AED",
+        "colorResult": "#16A34A"
+      }
+    }
+  ],
+  "finalNotes": [
+    {
+      "title": "1. Why Do We Need Positional Encoding?",
+      "body": "Transformers read all words in a sentence at the exact same time instead of one by one. Without position numbers, \"dog bites man\" and \"man bites dog\" would look identical! Positional Encoding fixes this by giving every seat its own unique stamp."
+    },
+    {
+      "title": "2. Why Waves (sin & cos) Instead of 1, 2, 3...?",
+      "body": "If we just added seat numbers like +1, +2, +500, a huge sentence would add +500 onto a word and completely overpower its meaning. Smooth sine and cosine waves always stay neatly between -1 and +1—just like hands spinning around a clock!"
+    },
+    {
+      "title": "3. Added, Not Replaced (+)",
+      "body": "The AI simply adds the position stamp onto the word's boosted stats card (remember why Input Embedding multiplied by √d_model? So the word numbers stay loud enough when this + happens!)."
+    },
+    {
+      "title": "4. What Comes Next?",
+      "body": "Now every word knows both its meaning AND its position. Next up is Self-Attention, where words look at each other to figure out context!"
+    }
+  ],
+  "paperCredit": {
+    "title": "Attention Is All You Need (Section 3.5)",
+    "authors": "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, Illia Polosukhin (2017)",
+    "pdfUrl": "https://arxiv.org/pdf/1706.03762"
+  }
+}
