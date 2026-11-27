@@ -1,19 +1,19 @@
 {
   "title": "Positional Encoding",
   "subtitle": "Stamp every word with its seat in the sentence",
-  "overview": "Input Embedding gives \"cat\" the exact same numbers whether it sits at the start or the end of a sentence. Positional Encoding creates a unique wave stamp for each seat and adds it to the word's stats card.",
-  "pseudocode": "1. word = embedding(\"cat\")\n2. stamp = wave_pattern(pos)\n3. output = word + stamp",
+  "overview": "Right now, \"cat\" gets the exact same stats card whether it sits first or last in a sentence. Positional Encoding gives each seat its own wave code and adds it onto the word's card so the AI knows word order.",
+  "pseudocode": "1. seat[0] == seat[2]   // same word!\n2. stamp = wave_pattern(seat)\n3. output = word + stamp",
   "overviewDiagram": {
     "type": "flow_boxes",
     "boxes": [
       {
-        "label": "Word Stats Card",
+        "label": "Word Stats Card (\"cat\")",
         "value": "[-1.5, -1.1, -1.5, 1.5]",
         "color": "#2563EB"
       },
       {
-        "label": "Position Wave Stamp",
-        "value": "+ [0.0, 1.0, 0.0, 1.0]  (Seat #0)",
+        "label": "Seat #0 Wave Stamp",
+        "value": "+ [0.0, 1.0, 0.0, 1.0]",
         "color": "#7C3AED"
       },
       {
@@ -25,22 +25,23 @@
   },
   "steps": [
     {
-      "pseudocode": "word = embedding(\"cat\")",
-      "explanation": "Both \"cat\" at Seat #0 and \"cat\" at Seat #2 start with the exact same stats card.",
+      "pseudocode": "seat[0] == seat[2]   // both \"cat\"",
+      "explanation": "Both \"cat\" at Seat #0 and \"cat\" at Seat #2 have the exact same stats card—so the AI can't tell which came first!",
       "animation": {
-        "type": "table_lookup",
-        "rows": [
-          ["Seat 0 (cat)", "-1.5", "-1.1", "-1.5", "1.5"],
-          ["Seat 1 (sat)", "0.6", "0.9", "-0.4", "1.1"],
-          ["Seat 2 (cat)", "-1.5", "-1.1", "-1.5", "1.5"]
-        ],
-        "targetRowIndex": 2,
-        "pillColors": ["#2563EB", "#2563EB", "#2563EB", "#2563EB"]
+        "type": "compare_cards",
+        "topHeader": "Seat #0 · \"cat\"",
+        "topValues": ["-1.5", "-1.1", "-1.5", "1.5"],
+        "operator": "==",
+        "bottomHeader": "Seat #2 · \"cat\"",
+        "bottomValues": ["-1.5", "-1.1", "-1.5", "1.5"],
+        "badgeText": "Identical! Word order is invisible.",
+        "cardColor": "#2563EB",
+        "badgeColor": "#D97706"
       }
     },
     {
-      "pseudocode": "stamp = wave_pattern(pos)",
-      "explanation": "Smooth sine and cosine waves give every seat its own unique 4-number stamp between -1 and +1.",
+      "pseudocode": "stamp = wave_pattern(seat)",
+      "explanation": "Each seat gets its own secret code from smooth waves, so Seat #0 and Seat #2 never match.",
       "animation": {
         "type": "wave_pattern",
         "samples": [
@@ -61,7 +62,7 @@
     },
     {
       "pseudocode": "output = word + stamp",
-      "explanation": "We add the position stamp onto \"cat\"'s stats card—now the model knows both what the word is AND where it sits!",
+      "explanation": "We add Seat #0's wave stamp onto \"cat\"'s stats card. Now every seat produces a different card!",
       "animation": {
         "type": "vector_combine",
         "labelA": "Word Card (\"cat\")",
@@ -80,19 +81,19 @@
   "finalNotes": [
     {
       "title": "1. Why Do We Need Positional Encoding?",
-      "body": "Transformers read all words in a sentence at the exact same time instead of one by one. Without position numbers, \"dog bites man\" and \"man bites dog\" would look identical! Positional Encoding fixes this by giving every seat its own unique stamp."
+      "body": "Unlike humans reading left to right, Transformers read every word in a sentence at the exact same time. Without seat numbers, \"dog bites man\" and \"man bites dog\" would look identical! Positional Encoding stamps each word with its seat."
     },
     {
       "title": "2. Why Waves (sin & cos) Instead of 1, 2, 3...?",
-      "body": "If we just added seat numbers like +1, +2, +500, a huge sentence would add +500 onto a word and completely overpower its meaning. Smooth sine and cosine waves always stay neatly between -1 and +1—just like hands spinning around a clock!"
+      "body": "If we simply added seat numbers like +1, +2, +500, a long paragraph would add +500 onto a word and completely drown out its meaning. Smooth sine and cosine waves stay neatly between -1 and +1—like hands spinning around a clock!"
     },
     {
       "title": "3. Added, Not Replaced (+)",
-      "body": "The AI simply adds the position stamp onto the word's boosted stats card (remember why Input Embedding multiplied by √d_model? So the word numbers stay loud enough when this + happens!)."
+      "body": "The AI adds the seat stamp directly onto the boosted stats card. Remember why Input Embedding multiplied by √d_model? That volume boost keeps the word meaning loud enough when this addition happens!"
     },
     {
       "title": "4. What Comes Next?",
-      "body": "Now every word knows both its meaning AND its position. Next up is Self-Attention, where words look at each other to figure out context!"
+      "body": "Now every word knows both what it means AND where it sits. Next up is Self-Attention, where words look at each other to understand the full sentence!"
     }
   ],
   "paperCredit": {

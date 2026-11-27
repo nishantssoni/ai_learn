@@ -1,23 +1,23 @@
 {
   "title": "Self-Attention",
   "subtitle": "Let words look at each other to understand context",
-  "overview": "Words change meaning depending on their neighbors. In \"The cat sat on it\", Self-Attention lets \"it\" look back at every other word, see that \"cat\" matters most, and blend that info into its own stats card.",
-  "pseudocode": "1. q, k, v = split(word)\n2. scores = focus(q, all_k)\n3. output = blend(scores, all_v)",
+  "overview": "Words change meaning based on their neighbors. In \"cat sat on it\", \"it\" means nothing alone. Self-Attention lets \"it\" check every word around it, spot that \"cat\" matters most, and borrow info from \"cat\".",
+  "pseudocode": "1. q, k, v = split(word)\n2. scores = match(q, all_k)\n3. output = mix(scores, all_v)",
   "overviewDiagram": {
     "type": "flow_boxes",
     "boxes": [
       {
-        "label": "1. Split Each Word",
-        "value": "Query (Q) · Key (K) · Value (V)",
+        "label": "1. Give Each Word 3 Cards",
+        "value": "Question (Q) · Name Tag (K) · Info (V)",
         "color": "#2563EB"
       },
       {
-        "label": "2. Compare Q with All K",
-        "value": "Attention Scores (who to focus on)",
+        "label": "2. Match Question with Name Tags",
+        "value": "Scores show who to focus on",
         "color": "#7C3AED"
       },
       {
-        "label": "3. Blend All V",
+        "label": "3. Mix Info Cards",
         "value": "New Context-Aware Stats Card",
         "color": "#16A34A"
       }
@@ -25,46 +25,47 @@
   },
   "steps": [
     {
-      "pseudocode": "q, k, v = split(word)   // \"it\"",
-      "explanation": "Each word splits into 3 roles: Query (what am I looking for?), Key (my label), and Value (my info).",
+      "pseudocode": "q, k, v = split(\"it\")",
+      "explanation": "Every word makes 3 cards: a Question (Q: what I want), a Name Tag (K: what I am), and an Info Card (V: what I share).",
       "animation": {
         "type": "conveyor_morph",
         "inputLabel": "Word",
         "inputValue": "\"it\"",
-        "gateLabel": "Split",
-        "outputLabel": "Roles",
+        "gateLabel": "Make 3",
+        "outputLabel": "Cards",
         "outputValue": "Q·K·V",
-        "footerHint": "Query asks  ·  Key advertises  ·  Value shares info",
+        "footerHint": "Q = Question  ·  K = Name Tag  ·  V = Info Card",
         "inputColor": "#475569",
         "outputColor": "#2563EB"
       }
     },
     {
-      "pseudocode": "scores = focus(q, all_k)",
-      "explanation": "\"it\" compares its Question with every word's Key. \"cat\" gets the highest score (0.72)!",
+      "pseudocode": "scores = match(q, all_k)",
+      "explanation": "\"it\" checks everyone's Name Tag (K) using its Question (Q). \"cat\" scores 0.70—the biggest match!",
       "animation": {
         "type": "attention_matrix",
-        "tokens": ["cat", "sat", "it"],
+        "tokens": ["cat", "sat", "on", "it"],
         "weights": [
-          [0.70, 0.20, 0.10],
-          [0.35, 0.55, 0.10],
-          [0.72, 0.18, 0.10]
+          [0.65, 0.20, 0.05, 0.10],
+          [0.35, 0.50, 0.10, 0.05],
+          [0.15, 0.25, 0.50, 0.10],
+          [0.70, 0.15, 0.05, 0.10]
         ],
-        "highlightRow": 2,
+        "highlightRow": 3,
         "accentColor": "#2563EB"
       }
     },
     {
-      "pseudocode": "output = blend(scores, all_v)",
-      "explanation": "\"it\" blends 72% of \"cat\"'s info with a bit of \"sat\" to build a fresh, context-aware card.",
+      "pseudocode": "output = mix(scores, all_v)",
+      "explanation": "\"it\" mixes 70% of \"cat\"'s Info Card with 30% from the other words—so now \"it\" knows it means \"cat\"!",
       "animation": {
         "type": "vector_combine",
-        "labelA": "0.72 × Value(\"cat\")",
+        "labelA": "70% × Info(\"cat\")",
         "vectorA": [-1.1, -0.8, -1.1, 1.1],
         "operator": "+",
-        "labelB": "0.28 × Others",
+        "labelB": "30% × Others",
         "vectorB": [0.2, 0.3, -0.1, 0.3],
-        "labelResult": "New Card for \"it\"",
+        "labelResult": "Updated Card for \"it\"",
         "result": [-0.9, -0.5, -1.2, 1.4],
         "colorA": "#2563EB",
         "colorB": "#7C3AED",
@@ -75,19 +76,19 @@
   "finalNotes": [
     {
       "title": "1. Why Self-Attention?",
-      "body": "A word by itself can be confusing. In \"The cat sat on it\", \"it\" means nothing alone—Self-Attention lets \"it\" peek at all the other words in the sentence and figure out which ones matter most."
+      "body": "A word on its own can be confusing. In \"cat sat on it\", \"it\" could mean a mat, a chair, or the cat itself. Self-Attention lets every word look at the whole sentence and borrow clues from the most helpful words."
     },
     {
       "title": "2. Query (Q), Key (K), and Value (V)",
-      "body": "Think of searching on YouTube: Query (Q) is what you type in the search bar, Key (K) is each video's title tag, and Value (V) is the actual video content you watch once you find a match!"
+      "body": "Think of searching on YouTube: Query (Q) is what you type in the search bar, Key (K) is each video's title tag, and Value (V) is the actual video you watch once you find the best match!"
     },
     {
-      "title": "3. Scaling by √d_k & Softmax",
-      "body": "Just like Input Embedding, the paper divides scores by √d_k so numbers don't explode, then uses Softmax so every row of attention scores adds up to 1.00 (100% of focus)."
+      "title": "3. Scaling & Percentages (√d_k + Softmax)",
+      "body": "Just like Input Embedding boosted numbers by √d_model, Self-Attention divides match scores by √d_k so they stay balanced. Then Softmax turns the scores into clean percentages that add up to 1.00 (100% of focus)."
     },
     {
       "title": "4. What Comes Next? (Multi-Head Attention)",
-      "body": "Doing this once lets a word ask one question. Multi-Head Attention runs several attention heads in parallel so the model can track grammar, actions, and meaning all at once!"
+      "body": "Running this once lets a word ask one question (like \"who?\"). Multi-Head Attention runs several spotlights at the same time so the AI can track who, what, and where all at once!"
     }
   ],
   "paperCredit": {
